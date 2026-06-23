@@ -1,0 +1,38 @@
+{
+  "service": "wylde-organize",
+  "actions": [
+    "organize.propose",
+    "organize.scan_removals",
+    "organize.apply",
+    "organize.undo",
+    "organize.maintain.status",
+    "organize.capabilities"
+  ],
+  "details": {
+    "organize.propose": {
+      "doc": "Scan a chosen scope and return a READ-ONLY OrganizationPlan (moves/renames to group loose files, plus removal candidates). Mutates nothing. Payload: {tier?, roots?, opt_in?, typed_confirmation?, options?:{stale_days?, organize?, dedup?, junk?, stale?}}. Reply: the OrganizationPlan.",
+      "handler_module": "wylde_organize::service"
+    },
+    "organize.scan_removals": {
+      "doc": "Read-only scan returning ONLY removal candidates (junk/duplicate/stale/temp) + skipped (protected) paths. Reply: {plan_id, roots, removals, skipped, stats}.",
+      "handler_module": "wylde_organize::service"
+    },
+    "organize.apply": {
+      "doc": "Apply a curated plan: execute ops + approved removals, re-validating each path against the denylist + scope, journaling every mutation, sending removals to the OS recycle bin (never hard delete). Payload: {plan}. Reply: {applied, skipped, failed, undo_token, results}.",
+      "handler_module": "wylde_organize::service"
+    },
+    "organize.undo": {
+      "doc": "Reverse an applied plan from the undo journal, newest-first (best-effort recycle-bin restore). Payload: {undo_token: <plan_id>|\"latest\"}. Reply: {plan_id, restored, skipped, failed, results}.",
+      "handler_module": "wylde_organize::service"
+    },
+    "organize.maintain.status": {
+      "doc": "Maintenance-watcher status. DEFERRED to phase 1.1 — always {enabled:false, phase:\"1.1\"}.",
+      "handler_module": "wylde_organize::service"
+    },
+    "organize.capabilities": {
+      "doc": "Declare scope tiers + gates, denylist policy, trash mode (recycle-bin), undo-journal presence, category folders, LLM-grouping flag.",
+      "handler_module": "wylde_organize::service"
+    }
+  },
+  "note": "Declared copy. The authoritative contract is re-written to <WYLDE_ROOT>/data/contracts/actions/wylde-organize.json from the live registry at every boot."
+}

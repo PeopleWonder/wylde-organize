@@ -1,0 +1,48 @@
+[package]
+name = "wylde-organize"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Wylde User"]
+# GPL-3.0-or-later: this service links the GPLv3 Wylde Core `wylde-shared`
+# and `wylde-fswalk` crates, so it inherits the copyleft. The verbatim
+# license text ships beside this file as LICENSE.
+license = "GPL-3.0-or-later"
+description = "Autonomous whole-PC file organizer: scan a chosen scope -> propose a reviewable plan of moves/renames/removals -> apply reversibly (recycle-bin, journaled) -> undo. Safety-first: narrow default scope, a hard non-overridable protected-path denylist, trash-never-hard-delete, dry-run-always, and an append-only undo journal."
+
+# Standalone workspace root: this repo lives inside the (git-ignored)
+# Wylde-release/Services/ bucket but is its OWN git repo and its OWN
+# Cargo workspace, so its deps never enter Core's lock files. The empty
+# table stops cargo from walking up and absorbing it into another tree.
+# Same posture as Services/wylde-images and Services/wylde-tabulate.
+[workspace]
+
+[[bin]]
+name = "wylde-organize"
+path = "src/main.rs"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+# Core's shared IPC/manifest/logging crate, by path. The dependency points
+# INTO Core's source tree — the service depends on Core, never the reverse,
+# so Core's removability is unaffected (move this folder away and Core still
+# builds).
+wylde-shared = { path = "../../rust/crates/wylde-shared" }
+# The shared filesystem-DETECTION library — the same ExclusionMatcher (junk),
+# content-hash duplicate grouper, and metadata-walk the workspaces RAG indexer
+# uses. Logic reuse, not storage: we never touch the RAG index.
+wylde-fswalk = { path = "../../rust/crates/wylde-fswalk" }
+
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+anyhow = "1"
+# Deletes go to the OS recycle bin — NEVER a hard unlink. This is the only
+# crate that touches the trash; the engine has no `fs::remove_*` removal path.
+trash = "5"
+
+[dev-dependencies]
+tempfile = "3"

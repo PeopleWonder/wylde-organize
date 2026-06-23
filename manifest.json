@@ -1,0 +1,7 @@
+{
+  "name": "wylde-organize",
+  "description": "Autonomous whole-PC file organizer. Scan a chosen scope -> propose a reviewable plan (moves/renames/removals) -> apply reversibly (recycle-bin, journaled) -> undo. Removable sibling Service — Core works with or without it. Safety spine: narrow default scope, hard protected-path denylist, trash-not-delete, dry-run-always, append-only undo journal.",
+  "tier": "standard",
+  "enabled": false,
+  "pipe": "wylde-organize"
+}

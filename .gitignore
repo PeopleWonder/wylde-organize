@@ -1,0 +1,11 @@
+# Rust build output.
+/target/
+
+# Local runtime data home (undo journal + optional hash cache) when a dev run
+# defaults it into the repo. USER DATA never belongs in version control.
+/data/
+
+# Service-level test temp dirs (created under the crate dir; see service.rs).
+# TempDir cleans these on drop — this guards against a panic leaving one behind.
+/wylde-org-test*
+
