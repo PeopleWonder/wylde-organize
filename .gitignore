@@ -9,3 +9,7 @@
 # TempDir cleans these on drop — this guards against a panic leaving one behind.
 /wylde-org-test*
 
+# Runtime IPC log written by the shared logging layer during a standalone run
+# or test. Not source.
+/logs/
+

@@ -1,5 +1,0 @@
-{"bytes_in":450,"bytes_out":0,"callee":"wylde-ollama","caller":"unknown","dur_ms":0.705,"err_code":"invalid_request","method":"/__action__","ok":false,"transport":"pipe","ts":"2026-06-23T21:56:03Z"}
-{"bytes_in":450,"bytes_out":0,"callee":"wylde-ollama","caller":"unknown","dur_ms":1.086,"err_code":"invalid_request","method":"/__action__","ok":false,"transport":"pipe","ts":"2026-06-23T21:58:26Z"}
-{"bytes_in":450,"bytes_out":0,"callee":"wylde-ollama","caller":"unknown","dur_ms":0.701,"err_code":"invalid_request","method":"/__action__","ok":false,"transport":"pipe","ts":"2026-06-23T21:59:58Z"}
-{"bytes_in":450,"bytes_out":0,"callee":"wylde-ollama","caller":"unknown","dur_ms":0.625,"err_code":"invalid_request","method":"/__action__","ok":false,"transport":"pipe","ts":"2026-06-23T22:00:27Z"}
-{"bytes_in":450,"bytes_out":0,"callee":"wylde-ollama","caller":"unknown","dur_ms":0.646,"err_code":"invalid_request","method":"/__action__","ok":false,"transport":"pipe","ts":"2026-06-23T22:01:27Z"}
